@@ -50,10 +50,22 @@ validator is MIT. Read it at [arecformat.org](https://arecformat.org).
 For a video file, the first `--local` import needs an on-device speech model.
 Claude asks before downloading it. It is a one-time setup:
 
+### Local files: check the transcript before trusting `ok: true`
+
+A `--local` import can return `"ok": true` with an empty transcript. Before
+the one-time setup above, the import succeeds with 3 moments and 3 frames,
+but `transcript.engine` is `failed` and `transcript.segments` is `0` — so
+`/watch` cannot answer anything the video says. Download the model and the
+speech engine first, then import again:
+
 ```bash
 clipy models download english-fast   # about 104 MB
 clipy speech install                 # about 35 MB
 ```
+
+After the setup, the same file imports with `transcript.engine` set to
+`local:english-fast` and real segments. If you see `"ok": true` with
+`segments: 0`, check `warnings` in the JSON — it names the missing model.
 
 ## Privacy
 
